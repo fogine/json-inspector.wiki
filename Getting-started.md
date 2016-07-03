@@ -72,7 +72,7 @@ var inspector = require('json-inspector');
 
 
     The InjectorMiddleware binds special `validator` object to the `req` object:
-    * `req.validator.define('validator name', {/* schema */})` => Validator  
+    * `req.validator.define('validator name', schema)` => Validator  
         Registers and returns new validator object. It's then possible to call validator with provided [validator middleware]()
     * `req.validator.validateData(validatorSchema, data, customSchema, options)` => Validator
     * `req.validator.validateQuery(validatorSchema, customSchema, options)` => Validator
@@ -83,4 +83,29 @@ var inspector = require('json-inspector');
     |-------------------|----------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | `validatorSchema` | String / Object / Function |          | can be name of registered validator or a schema definition.  (Registered validator is every validator which was created by `req.validator.define()` or a validator from [definitions]() option of `expressValidatorInjectorMiddleware`) |
     | `customSchema`    | Object                     | optional | if provided, it's merged to original validator's schema (mutated schema applies only for current method call)                                                                                                                           |
+    | `options`         | Object                     | optional | Same as [Validator.validate]() options                                                                                                                                                                                                  |
+
+* Take advantage of provided validator middleware in your routes
+    ````javascript
+        var validatorMiddleware = require('json-inspector').getExpressMiddleware;
+        
+        
+        router.post('/user',
+                validatorMiddleware('user', 'body'),
+                function(req, res, next) {
+                    //req.body contains validated & sanitized & filtered data according to your schema definition.
+                    //create an user in some way
+                    var user = User.create(req.body).then(function(user) {
+                        res.json(user);
+                    });
+                );
+    ````
+
+    `validatorMiddleware` has following form: `validatorMiddleware(validatorSchema, dataIndex, customSchema, options)` and takes following options:
+
+    | Argument          | Type                       |          | Description
+    |-------------------|----------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | `validatorSchema` | String / Object / Function |          | can be name of registered validator or a schema definition.  (Registered validator is every validator which was created by `req.validator.define()` or a validator from [definitions]() option of `expressValidatorInjectorMiddleware`) |
+    | `dataIndex`       | String                     |          | Should be one of: (query,body,params) values. Data for validation are then searched in `req[dataIndex]`
+    | `customSchema`    | Object                     | optional | if provided, it's merged to original validator's schema (mutated schema applies only for current middleware call)                                                                                                                       |
     | `options`         | Object                     | optional | Same as [Validator.validate]() options                                                                                                                                                                                                  |
