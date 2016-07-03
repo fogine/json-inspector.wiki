@@ -1,6 +1,6 @@
 * [Standalone](#standalone)
     * [Creating Validators](#creating-new-validator)
-    * [Creating Validators](#validating-data)
+    * [Validating data](#validating-data)
 * [Express usage](#express-usage)
 
 
