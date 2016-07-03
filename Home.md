@@ -1,1 +1,1 @@
-Welcome to the json-inspector wiki!
+* [Getting started](/Getting-started)
