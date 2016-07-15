@@ -1,7 +1,7 @@
 
 
 * [Validator](#validator)
-* [Validator.validate](#validator.validate)
+* [Validator.validate](#validatorvalidate)
 
 Validator
 -----------
