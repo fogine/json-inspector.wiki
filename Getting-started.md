@@ -1,3 +1,5 @@
+
+
 * [Standalone](#standalone)
     * [Creating Validators](#creating-new-validator)
     * [Validating data](#validating-data)
@@ -28,19 +30,25 @@ var inspector = require('json-inspector');
     
     ````javascript
     // the third argument is optional
-    var validator = new inspector.Validator({/*schema definition*/}, {/*options*/}, validatorManager);
+    var validator = new inspector.Validator(schema, options, validatorManager);
     ````
     
 #### Validating data
 
-* On the validator object you can then repeatedly call the `validate` method:
+* On the validator object you can then repeatedly call the `validator.validate` method:
     ````javascript
-    validator.validate(/*data*/, {/*custom schema*/}, {/*options*/}); //=> returns self (validator)
+    validator.validate(data, customSchema, options); //=> returns self (validator)
     console.log(validator.success); //boolean
     console.log(validator.error); //=== inspector.ValidationError || inspector.ValidationMultiError
     ````
+
+    | Argument     | Type   |          | Description                                                                                |
+    |--------------|--------|----------|--------------------------------------------------------------------------------------------|
+    | data         | mixed  |          | data value being inspected                                                                 |
+    | customSchema | Object | optional | custom schema definition which will be merged with schema definition of a validator object |
+    | options      | Object | optional | Same as [Validator.validate]() options                                                     |
     
-    if "Custom schema" object argument is provided, validator's schema is merged with provided custom one only for that single `validator.validate` method call. The original validator's schema defnition object is not mutated in second `validate()` call.
+    if `customSchema` option object is provided, validator's schema is merged with provided custom schema only for that single `validator.validate` method call. (The original validator's schema defnition object is not mutated in second `validate()` call).
     
     ##### Validation Errors
     In case of `validator.success===false`, `validator.error` will contain an error object which is either instance of `ValidationError` or `ValidationMultiError`.  
@@ -48,7 +56,8 @@ var inspector = require('json-inspector');
 
 ***
 
-### Express usage
+Express usage
+----------------
 
 * Register `json-inspector` middleware in your `express` app:
     ````javascript
@@ -59,6 +68,7 @@ var inspector = require('json-inspector');
         // this line should be immediately after express.bodyParser()
         app.use(validatorInjectorMiddleware({
             expressVersion: 5,
+            //other options
         }));
     ````
     The `validatorInjectorMiddleware` takes following options:  
@@ -98,7 +108,7 @@ var inspector = require('json-inspector');
         router.post('/user',
                 validatorMiddleware('user', 'body'),
                 function(req, res, next) {
-                    //req.body contains validated & sanitized & filtered data according to your schema definition.
+                    //Here, req.body contains validated & sanitized & filtered data according to your schema definition of the `user` validator.
                     //create an user in some way
                     var user = User.create(req.body).then(function(user) {
                         res.json(user);
