@@ -88,7 +88,7 @@ Express usage
 
     The InjectorMiddleware binds special `validator` object to the `req` object:
     * `req.validator.define('validator name', schema)` => Validator  
-        Registers and returns new validator object. It's then possible to call validator with provided [validator middleware]()
+        Registers and returns new validator object. It's possible to call the validator with [validator middleware]() then
     * `req.validator.validateData(validatorSchema, data, customSchema, options)` => Validator
     * `req.validator.validateQuery(validatorSchema, customSchema, options)` => Validator
     * `req.validator.validateBody(validatorSchema, customSchema, options)` => Validator
