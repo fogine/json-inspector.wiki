@@ -1,8 +1,8 @@
-| name          | argument                     | description                                                                                                                                                                 |
-|---------------|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| $escape       |                              | Recursively escapes all strings in a data structure the sanitizer is called upon. Eg.: `{description: {$is: String, $escape: null}}`                                        |
-| $sanitizeHtml | `HtmlSanitizerOptionsObject` | Recursively sanitizes a data structure the sanitizer is called upon. Allows you to specify the tags you want to permit, and the permitted attributes for each of those tags |
-| $sanitize     | `Function`                   | The function is given data being sanitized as an argument. The function is expected to return sanitized data                                                                |
+| name          | argument                                                  | description                                                                                                                                                                 |
+|---------------|-----------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| $escape       |                                                           | Recursively escapes all strings in a data structure the sanitizer is called upon. Eg.: `{description: {$is: String, $escape: null}}`                                        |
+| $sanitizeHtml | [HtmlSanitizerOptionsObject](#htmlsanitizeroptionsobject) | Recursively sanitizes a data structure the sanitizer is called upon. Allows you to specify the tags you want to permit, and the permitted attributes for each of those tags |
+| $sanitize     | `Function`                                                | The function is given data being sanitized as an argument. The function is expected to return sanitized data                                                                |
 
 
 ### HtmlSanitizerOptionsObject
