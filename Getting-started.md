@@ -21,7 +21,7 @@ var inspector = require('json-inspector');
     | Argument | Type              |          | Description                                                                                                |
     |----------|-------------------|----------|------------------------------------------------------------------------------------------------------------|
     | name     | String            |          | validator's name                                                                                           |
-    | schema   | Object / Function |          | if it's function, the function is expected to return an object. See [Schema Definition]() for more details |
+    | schema   | Object / Function |          | if it's function, the function is expected to return an object. See [Schema Definition](schema-definition) for more details |
     | options  | Object            | optional | same as [Validator](Validator#options) options                                                                   |
     
     if new validator object is created via `inspector.define()`, the validator is registered in internal cache so it's possible to reference one another in schema definitions.  
@@ -96,7 +96,7 @@ Express usage
              
     | Argument          | Type                       |          | Description
     |-------------------|----------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | `validatorSchema` | String / Object / Function |          | can be name of registered validator or a schema definition.  (Registered validator is every validator which was created by `req.validator.define()` or a validator from [definitions]() option of `expressValidatorInjectorMiddleware`) |
+    | `validatorSchema` | String / Object / Function |          | can be name of registered validator or a schema definition.  (Registered validator is every validator which was created by `req.validator.define()` or a validator from `definitions` option of `expressValidatorInjectorMiddleware`) |
     | `customSchema`    | Object                     | optional | if provided, it's merged to original validator's schema (mutated schema applies only for current method call)                                                                                                                           |
     | `options`         | Object                     | optional | Same as [Validator](Validator#options) options                                                                                                                                                                                                  |
 
@@ -120,7 +120,7 @@ Express usage
 
     | Argument          | Type                       |          | Description
     |-------------------|----------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | `validatorSchema` | String / Object / Function |          | can be name of registered validator or a schema definition.  (Registered validator is every validator which was created by `req.validator.define()` or a validator from [definitions]() option of `expressValidatorInjectorMiddleware`) |
+    | `validatorSchema` | String / Object / Function |          | can be name of registered validator or a schema definition.  (Registered validator is every validator which was created by `req.validator.define()` or a validator from `definitions` option of `expressValidatorInjectorMiddleware`) |
     | `dataIndex`       | String                     |          | Should be one of: (query,body,params) values. Data for validation are then searched in `req[dataIndex]`
     | `customSchema`    | Object                     | optional | if provided, it's merged to original validator's schema (mutated schema applies only for current middleware call)                                                                                                                       |
     | `options`         | Object                     | optional | Same as [Validator](Validator#options) options                                                                                                                                                                                                  |
