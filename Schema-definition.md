@@ -107,7 +107,7 @@ console.log(validator.success); //true
 By default all properties are optional. That means if you don't provide any data, the validation process will pass.  
 You can specify which properties are required in validator schema definition or by setting all properties to `required` by default (see [Validator options](validator/#options))  
 
-`null` values are treated as any other value by default - they are not threated as "empty" value by default. The means if a property can have `null` value, you can specify that either by [OR condition] or by explicitly telling a validator that `null` values should be treated as "empty" value - as data would not be sent at all.
+`null` values are treated as any other value by default - they are not threated as "empty" value by default. if a property can have `null` value, you can specify that either by [OR condition] or by explicitly telling a validator that `null` values should be treated as "empty" value - as data would not be sent at all.
 
 
 ```javascript
