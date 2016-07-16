@@ -71,6 +71,7 @@ console.log(validator.success); //true
 
 ## Array data validation
 
+```javascript
 //validator definition
 var validator = inspector.define('cart', {
     items: {
