@@ -220,7 +220,7 @@ Note that the `$message` option if defined, is inherited by nested validator def
 }
 ```
 
-The `$message` option can has a function value instance of a string message. The function will be given failed assertion type as first argument and context object with additional information about assertion as second argument.
+The `$message` option can has a function value instance of a string message. The function will be given type of failed assertion as first argument and context object with additional information about assertion as second argument.
 This can be used for generating multi-language error messages or for generating assertion specific messages automaticaly without a need to define them in schema definition. For more information see [Multilanguage error messages]().
 
 
