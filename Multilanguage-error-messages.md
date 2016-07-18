@@ -17,7 +17,7 @@ var validator = inspector.define('name-of-validator', {
 });
 ```
 
-If you're using `Express` with `json-inspector`, you can set the `message` option value when injecting `json-inspector` into express `app`, like so:  
+If you're using `Express`, you can set the `message` option value when injecting `json-inspector` into the express `app`, like so:  
 
 
 ```javascript
@@ -29,7 +29,7 @@ app.use(validatorInjectorMiddleware({
 ```
 
 The function, you provide, is given an `assertionType` which is string path to the message and `context` object with assertion specific information about expected values.  
-The following is list of assertionType => message definitions you can use for the `English`:  
+The following is list of `assertionType` => `message` definitions you can use for the `English`:  
 
 
 ```javascript
