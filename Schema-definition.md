@@ -3,7 +3,7 @@
 * [Validating Hash table (Object) structures](#hash-table-object-data-validation)
 * [Validating Arrays](#array-data-validation)
 * [Defining required data](#specifying-required-properties)
-* [Error messages](#error-messages) TODO
+* [Error messages](#error-messages)
 * [Conditional data validation](#conditional-data-validation) TODO
 
 Please look at the full list of [Assertions](assertions) and their options.
@@ -182,3 +182,68 @@ To futher explain inheritance concept, look at the following example of schema d
 }
 ```
 **Note**: The same inheritance concept applies for the error messages definitions (the `$message` option).
+
+
+## Error messages
+
+Default error message for all failed assertions is set to: `Invalid data for %p, got: "%v"`. (The value in the message is escaped.)  
+For assertion specific error messages you can specify an error message via `$message` keyword in a schema definition:
+
+```javascript
+{
+    username: {
+        $message: 'The %p must contain only alphanumeric characters in range of 1-32 characters',
+        $isAlphanumeric: 'en-US',
+        $hasLengthOf: {min:1, max: 32}
+    },
+    email: {
+        $isEmail: {allow_display_name: true}
+    }
+}
+```
+
+
+Note that the `$message` option if defined, is inherited by nested validator definitions from the parent:
+
+```javascript
+{
+    //In case of failture, this error message will be used for both `username` and `email` failed assertions.
+    //You can overwrite it be defining specific error message either in `username` or `email` definition scope
+    $message: 'The %p is invalid',
+    username: {
+        $isAlphanumeric: 'en-US',
+        $hasLengthOf: {min:1, max: 32}
+    },
+    email: {
+        $isEmail: {allow_display_name: true}
+    }
+}
+```
+
+The `$message` option can has a function value instance of a string message. The function will be given failed assertion type as first argument and context object with additional information about assertion as second argument.
+This can be used for generating multi-language error messages or for generating assertion specific messages automaticaly without a need to define them in schema definition. For more information see [Multilanguage error messages]().
+
+
+## Conditional data validation
+
+A type of logical operator used between assertions can be controlled with `$and` & `$or` keywords in schema definition.
+For example:
+
+```javascript
+{
+    username: {
+        $or: {
+            $is: null,
+            $and: {
+                $isAlphanumeric: 'en-US',
+                $hasLengthOf: {min:1, max: 32}
+            }
+        }
+    }
+}
+```
+
+The above schema definition generates the following condition (pseudo-code):
+```javascript
+if(value === null || (isAlphanumberic(value, 'en-US') && hasLengthOf(value, {min: 1, max: 32}))) { }
+```
