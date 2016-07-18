@@ -251,7 +251,7 @@ if(   value === null
 ) { }
 ```
 
-`$or` & `$and` keywords accept also an `array` value instead of an `object`. The following is alternative definition for the above example:
+`$or` & `$and` keywords accept also an `array` value instead of an `object`. The following is alternative definition for the above schema definition example:
 
 
 ```javascript
