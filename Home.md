@@ -2,4 +2,5 @@
 * [[Schema Definition|Schema Definition]]
 * [[Assertions|Assertions]]
 * [[Sanitizers|Sanitizers]]
+* [[Multilanguage error messages|Multilanguage error messages]]
 * [[Validator|Validator]]
