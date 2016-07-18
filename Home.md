@@ -1,1 +1,5 @@
 * [[Getting started|Getting started]]
+* [[Schema Definition|Schema Definition]]
+* [[Assertions|Assertions]]
+* [[Sanitizers|Sanitizers]]
+* [[Validator|Validator]]
