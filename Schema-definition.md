@@ -4,7 +4,7 @@
 * [Validating Arrays](#array-data-validation)
 * [Defining required data](#specifying-required-properties)
 * [Error messages](#error-messages)
-* [Conditional data validation](#conditional-data-validation) TODO
+* [Conditional data validation](#conditional-data-validation)
 
 Please look at the full list of [Assertions](assertions) and their options.
 
@@ -245,5 +245,7 @@ For example:
 
 The above schema definition generates the following condition (pseudo-code):
 ```javascript
-if(value === null || (isAlphanumberic(value, 'en-US') && hasLengthOf(value, {min: 1, max: 32}))) { }
+if(   value === null
+   || (isAlphanumeric(value, 'en-US') && hasLengthOf(value, {min: 1, max: 32}))
+) { }
 ```
