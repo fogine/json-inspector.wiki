@@ -250,3 +250,20 @@ if(   value === null
    || (isAlphanumeric(value, 'en-US') && hasLengthOf(value, {min: 1, max: 32}))
 ) { }
 ```
+
+`$or` & `$and` accept also array value instead of object. The following is alternative definition for the above example:
+
+
+```javascript
+{
+    username: {
+        $or: [
+            { $is: null },
+            {
+                $isAlphanumeric: 'en-US',
+                $hasLengthOf: {min:1, max: 32}
+            }
+        ]
+    }
+}
+```
