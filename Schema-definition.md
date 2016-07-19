@@ -105,9 +105,9 @@ console.log(validator.success); //true
 ## Specifying required properties
 
 By default all properties are optional. That means if you don't provide any data, the validation process will pass.  
-You can specify which properties are required in validator schema definition or by setting all properties to `required` by default (see [Validator options](validator/#options))  
+You can specify which properties are required in validator schema definition or it's possible to change default setting so that all properties are `required` by default (see [Validator options](validator/#options))  
 
-`null` values are treated as any other value by default - they are not threated as "empty" value by default. if a property can have `null` value, you can specify that either by [OR condition]() or by explicitly telling a validator that `null` values should be treated as "empty" values - as data would not be sent at all.
+`null` values are treated as any other value by default - they are not threated as "empty" value by default. if a property can have `null` value, you can specify that either by [OR condition]() or by using `$nullable:true` option in a schema definition.
 
 
 ```javascript
@@ -148,7 +148,7 @@ validator.validate({});
 console.log(validator.success); //false
 ```
 
-The above example of specifying one `$required` option that other properties inherit is same as defining `$required` option individualy.
+The above example of pecifying one `$required` option that other properties inherit is same as defining `$required` option individualy.
 This is equivalent schema definition:
 
 
@@ -227,7 +227,7 @@ For more information see [Multilanguage error messages]().
 
 ## Conditional data validation
 
-A type of logical operator used between assertions can be controlled with `$and` & `$or` keywords in schema definition.
+A type of logical operator used between assertions can be controlled with `$and` & `$or` & `$nand` & `$nor` keywords in schema definition. The default logical operator is set to `$and`.
 For example:
 
 ```javascript
@@ -251,7 +251,7 @@ if(   value === null
 ) { }
 ```
 
-`$or` & `$and` keywords accept also an `array` value instead of an `object`. The following is alternative definition for the above schema definition example:
+`$or` & `$and` & `$nor` & `$nand` keywords accept also an `array` value instead of an `object`. The following is alternative definition for the above schema definition example:
 
 
 ```javascript
@@ -264,6 +264,18 @@ if(   value === null
                 $hasLengthOf: {min:1, max: 32}
             }
         ]
+    }
+}
+```
+
+As the third option for the above schema definition, you can use the `$nullable` option instead of `$or` operator:  
+
+```javascript
+{
+    username: {
+        $nullable: true,
+        $isAlphanumeric: 'en-US',
+        $hasLengthOf: {min:1, max: 32}
     }
 }
 ```
