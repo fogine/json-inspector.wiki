@@ -268,7 +268,7 @@ if(   value === null
 }
 ```
 
-As the third option for the above schema definition, you can use the `$nullable` option instead of `$or` operator:  
+As the third alternative for the above schema definition, you can use the `$nullable` option instead of `$or` operator:  
 
 ```javascript
 {
