@@ -276,7 +276,7 @@ All logical operators accept also an `array` value instead of an `object`. The f
 }
 ```
 
-As the third alternative for the above schema definition, you can use the `$nullable` option instead of `$or` operator:  
+Just note that you don't need to use "conditional validation" for defining nullable property. Easier solution would be to use the `$nullable` option instead of `$or` operator:  
 
 ```javascript
 {
