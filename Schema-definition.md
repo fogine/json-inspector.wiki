@@ -294,7 +294,7 @@ Just note that you don't need to use "conditional validation" for defining nulla
 It's possible to provide a `Function` instead of an `Object` as schema definition.  
 The function is expected to return schema definition object.  
 The advantage of providing a `Function` is that you have access to other registered validators from within the function via `this.getSchemaFor('validator-name')`.  
-If `json-inspector` module is registered in `Express` app, you have additional access to the express `req` object from within the function via `this.req`.
+If `json-inspector` module is registered in the `Express` app, you have additional access to the express `req` object from within the function via `this.req`.
 
 ```javascript
 
