@@ -5,6 +5,7 @@
 * [Defining required data](#specifying-required-properties)
 * [Error messages](#error-messages)
 * [Conditional data validation](#conditional-data-validation)
+* [Schema definition as a Function](#defining-schema-definition-as-a-function)
 
 Please look at the full list of [Assertions](assertions) and their options.
 
@@ -286,4 +287,26 @@ Just note that you don't need to use "conditional validation" for defining nulla
         $hasLengthOf: {min:1, max: 32}
     }
 }
+```
+
+## Defining schema definition as a Function
+
+It's possible to provide a `Function` instead of an `Object` as schema definition.  
+The function is expected to return schema definition object.  
+The advantage of providing a `Function` is that you have access to other registered validators from within the function via `this.getSchemaFor('validator-name')`.  
+If `json-inspector` module is registered in `Express` app, you have additional access to the express `req` object from within the function via `this.req`.
+
+```javascript
+
+inspector.define('email', {
+    $required: true,
+    $isEmail: {allow_display_name: true}
+});
+
+inspector.define('user', function() {
+    return {
+        username: {$is: String},
+        email: this.getSchemaFor('email') // you can provide an object schema definition as second argument. The schema will be merged into "email" validator schema definition
+    };
+});
 ```
