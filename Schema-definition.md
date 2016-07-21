@@ -259,7 +259,7 @@ if(   value === null
 ) { }
 ```
 
-`$or` & `$and` & `$nor` & `$nand` keywords accept also an `array` value instead of an `object`. The following is alternative definition for the above schema definition example:
+All logical operators accept also an `array` value instead of an `object`. The following is alternative definition for the above schema definition example:
 
 
 ```javascript
