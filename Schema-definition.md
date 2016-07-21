@@ -227,6 +227,13 @@ For more information see [Multilanguage error messages]().
 
 ## Conditional data validation
 
+| Logical operators | Description |
+|-------------------|-------------|
+| `$and`            | AND         |
+| `$nand`           | Negated AND |
+| `$or`             | OR          |
+| `$nor`            | Negated OR  |
+
 A type of logical operator used between assertions can be controlled with `$and` & `$or` & `$nand` & `$nor` keywords in schema definition. The default logical operator is set to `$and`.
 For example:
 
