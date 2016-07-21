@@ -121,5 +121,5 @@ If `allow_display_name` is set to true, the validator will also match `Display N
 ==========================================================================
 
 **NOTE:**
-The following list of assertions uses [chriso validator](https://github.com/chriso/validator.js) for data validation internaly:
+The assertions mentioned in the following list use [chriso validator](https://github.com/chriso/validator.js) for data validation internaly:
 `$isAfter`, `$isAlpha`, `$isAlphanumeric`, `$isAscii`, `$isBase64`, `$isBefore`, `$isBoolean`, `$hasByteLength`, `$isCreditCard`, `$isCurrency`, `$isDataURI`, `$isDate`, `$isDecimal`, `$isDivisibleBy`, `$isEmail`, `$isFQDN`, `$isFloat`, `$isFullWidth`, `$isHalfWidth`, `$isHexColor`, `$isHexadecimal`, `$isIP`, `$isISBN`, `$isInt`, `$isJSON`, `$isNumeric`, `$isURL`, `$isUUID`, `$matches`
