@@ -5,7 +5,7 @@
 * [Defining required data](#specifying-required-properties)
 * [Error messages](#error-messages)
 * [Conditional data validation](#conditional-data-validation)
-* [Schema definition as a Function](#defining-schema-definition-as-a-function)
+* [Schema definition as a Function](#schema-definition-as-a-function)
 
 Please look at the full list of [Assertions](assertions) and their options.
 
@@ -289,7 +289,7 @@ Just note that you don't need to use "conditional validation" for defining nulla
 }
 ```
 
-## Defining schema definition as a Function
+## Schema definition as a Function
 
 It's possible to provide a `Function` instead of an `Object` as schema definition.  
 The function is expected to return schema definition object.  
