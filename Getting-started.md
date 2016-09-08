@@ -116,7 +116,7 @@ Express usage
                 );
     ````
 
-    `validatorMiddleware` has following form: `validatorMiddleware(validatorSchema, dataIndex, customSchema, options)` and takes following options:
+    `validatorMiddleware` has following form: `validatorMiddleware(validatorSchema, dataIndex, customSchema, options)` and takes following arguments:
 
     | Argument          | Type                       |          | Description
     |-------------------|----------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
